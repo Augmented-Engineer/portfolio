@@ -1,0 +1,532 @@
+/* ==========================================================================
+   APP.MEDIA.SCSS — Адаптивная сетка редактора (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. БАЗОВЫЕ НАСТРОЙКИ (По умолчанию / Десктоп)
+   -------------------------------------------------------------------------- */
+.sidebar__close-mobile {
+  display: none !important;
+}
+
+.header__menu-btn {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   1. БОЛЬШИЕ ЭКРАНЫ И КОМПАКТНЫЙ ДЕСКТОП (>= 1200px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+  .editor-layout--desktop {
+    --sidebar-width: 72px;
+    grid-template-columns: var(--sidebar-width) minmax(0, var(--left-panel-width, 320px)) minmax(0, 1fr) 8px minmax(0, var(--right-panel-width, 320px));
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .editor-layout--compact {
+    --sidebar-width: 60px;
+    grid-template-columns: var(--sidebar-width) minmax(0, var(--left-panel-width, 300px)) minmax(0, 1fr) 8px minmax(0, var(--right-panel-width, 280px));
+  }
+}
+
+/* Общее размещение в сетке для всех десктопных режимов (>= 1200px) */
+@media (min-width: 1200px) {
+  .editor-layout--desktop > .left-panels,
+  .editor-layout--compact > .left-panels {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    box-shadow: none;
+  }
+
+  .editor-layout--desktop > .canvas-workspace,
+  .editor-layout--compact > .canvas-workspace {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .editor-layout--desktop > .properties-panel-resizer,
+  .editor-layout--compact > .properties-panel-resizer {
+    position: relative;
+    inset: auto;
+    grid-column: 4;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    z-index: 1110;
+  }
+
+  .editor-layout--desktop > .properties-panel,
+  .editor-layout--compact > .properties-panel {
+    position: relative;
+    inset: auto;
+    grid-column: 5;
+    grid-row: 1;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. ПЛАНШЕТНЫЙ РЕЖИМ (900px - 1199px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .editor-layout--tablet {
+    --sidebar-width: 56px;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  .editor-layout--tablet > .canvas-workspace {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Левая панель: закреплена рядом с сайдбаром на всю высоту экрана */
+  .editor-layout--tablet > .left-panels {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: var(--sidebar-width, 56px) !important;
+    width: min(var(--left-panel-width, 320px), calc(100vw - var(--sidebar-width, 56px) - 16px)) !important;
+    max-width: calc(100vw - var(--sidebar-width, 56px) - 16px) !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 1050 !important;
+    background: var(--surface) !important;
+    box-shadow: 8px 0 24px rgba(15, 23, 42, 0.12) !important;
+  }
+
+  .editor-layout--tablet > .left-panels .left-panels__stream {
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Вертикальный ресайзер левой панели на планшетах */
+  .editor-layout--tablet > .left-panels > .panel-width-resizer {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 14px !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    transform: translateX(50%) !important;
+    cursor: col-resize !important;
+    touch-action: none !important;
+    z-index: 1200 !important;
+    background: transparent !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    &::before {
+      content: '' !important;
+      display: block !important;
+      position: absolute !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      left: 50% !important;
+      width: 1px !important;
+      height: 100% !important;
+      transform: translateX(-50%) !important;
+      background: var(--line, rgba(255, 255, 255, 0.12)) !important;
+    }
+
+    span {
+      display: block !important;
+      visibility: visible !important;
+      position: relative !important;
+      width: 4px !important;
+      height: 36px !important;
+      border-radius: 2px !important;
+      background: var(--control, rgba(148, 163, 184, 0.6)) !important;
+      margin: 0 !important;
+      transform: none !important;
+      transition: background 0.15s ease, height 0.15s ease !important;
+    }
+
+    &:hover span,
+    &.is-resizing span {
+      background: var(--accent, #3b82f6) !important;
+      height: 48px !important;
+    }
+
+    &:hover::before,
+    &.is-resizing::before {
+      background: var(--accent, #3b82f6) !important;
+      width: 2px !important;
+    }
+  }
+
+  .editor-layout--tablet.editor-layout--left-closed > .left-panels > .panel-width-resizer {
+    display: none !important;
+  }
+
+  /* Правая панель свойств на планшетах */
+  .editor-layout--tablet > .properties-panel {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(var(--right-panel-width, 320px), calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 1050 !important;
+    background: var(--surface) !important;
+    box-shadow: -8px 0 24px rgba(15, 23, 42, 0.12) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  .editor-layout--tablet > .properties-panel-resizer {
+    position: absolute !important;
+    top: 0 !important;
+    right: min(var(--right-panel-width, 320px), calc(100vw - 16px)) !important;
+    bottom: 0 !important;
+    width: 8px !important;
+  }
+
+  .editor-layout--tablet .properties-panel .properties-panel__header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 25 !important;
+    background: var(--surface) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. МОБИЛЬНЫЙ РЕЖИМ (< 900px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .editor-layout--mobile {
+    --sidebar-width: 0px;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Кнопка гамбургера в шапке */
+  .header__menu-btn {
+    display: flex !important;
+  }
+
+  /* Затемнение бэкдропа при открытом сайдбаре */
+  .mobile-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 1290;
+  }
+
+  /* Крестик закрытия внутри сайдбара */
+  .sidebar__close-mobile {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 auto 12px auto !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--line, rgba(255, 255, 255, 0.12)) !important;
+    border-radius: 9px !important;
+    color: var(--muted, #cbd5e1) !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    outline: none !important;
+    transition: background 0.15s ease !important;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12) !important;
+    }
+  }
+
+  /* Выезжающий мобильный drawer сайдбара слева */
+  .editor-layout--mobile > .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 80px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 1300 !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 16px 8px !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.26s cubic-bezier(0.32, 0.72, 0, 1) !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    visibility: visible !important;
+  }
+
+  .editor-layout--mobile > .sidebar.is-open {
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .editor-layout--mobile .sidebar__items {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .editor-layout--mobile .sidebar__item {
+    width: 100% !important;
+    padding: 8px 4px !important;
+    border-radius: 8px !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+
+    > span {
+      height: 16px;
+      font-size: 16px;
+      line-height: 16px;
+    }
+
+    small {
+      max-width: 100%;
+      overflow: hidden;
+      font-size: 8px;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .editor-layout--mobile .sidebar__item--layers {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     МОБИЛЬНЫЕ ШТОРКИ (Bottom Sheets: Левая и Правая)
+     ------------------------------------------------------------------------ */
+  .editor-layout--mobile > .left-panels,
+  .editor-layout--mobile > .properties-panel {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    z-index: 1200 !important;
+    border-radius: 16px 16px 0 0 !important;
+    border: 1px solid var(--line, rgba(255, 255, 255, 0.1)) !important;
+    border-bottom: none !important;
+    background: var(--surface, #1e293b) !important;
+    box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.28) !important;
+    transform: translateY(0) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Высоты шторок */
+  .editor-layout--mobile > .left-panels {
+    height: var(--left-sheet-height, min(72vh, 560px)) !important;
+    max-height: 85vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .editor-layout--mobile > .properties-panel {
+    height: var(--right-sheet-height, min(72vh, 560px)) !important;
+    max-height: 85vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-y: contain !important;
+    padding-bottom: 40px !important;
+
+    > * {
+      flex-shrink: 0 !important;
+    }
+  }
+
+  /* Скрытие закрытых шторок вниз */
+  .editor-layout--mobile.editor-layout--left-closed > .left-panels {
+    transform: translateY(120%) !important;
+    pointer-events: none !important;
+  }
+
+  .editor-layout--mobile.editor-layout--right-closed > .properties-panel {
+    transform: translateY(120%) !important;
+    pointer-events: none !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     ГОРИЗОНТАЛЬНЫЕ РЕСАЙЗЕРЫ (Ручки шторок сверху)
+     ------------------------------------------------------------------------ */
+  .editor-layout--mobile > .left-panels > .panel-width-resizer,
+  .editor-layout--mobile .properties-panel .panel-width-resizer {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    flex-shrink: 0 !important;
+    background: var(--surface, #1e293b) !important;
+    z-index: 50 !important;
+    cursor: row-resize !important;
+    touch-action: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    transform: none !important;
+
+    &::before,
+    &::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    span {
+      display: block !important;
+      visibility: visible !important;
+      position: static !important;
+      width: 36px !important;
+      height: 4px !important;
+      border-radius: 2px !important;
+      background: var(--line, rgba(148, 163, 184, 0.45)) !important;
+      margin: 0 auto !important;
+      transform: none !important;
+    }
+  }
+
+  /* Sticky-шапки шторок: строго под ручкой без зазоров */
+  .editor-layout--mobile .left-panels .left-panel--asset .panel-heading {
+    position: sticky !important;
+    top: 0 !important;
+  }
+  .editor-layout--mobile .properties-panel .properties-panel__header {
+    position: sticky !important;
+    top: 0 !important;
+    flex-shrink: 0 !important;
+    z-index: 45 !important;
+    background: var(--surface, #1e293b) !important;
+    border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.08)) !important;
+  }
+
+  /* Скролл контента внутри левой шторки */
+  .editor-layout--mobile .left-panels .left-panels__stream {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    padding-bottom: 32px !important;
+  }
+
+  /* Убираем старый внешний правый ресайзер на мобилках */
+  .editor-layout--mobile > .properties-panel-resizer {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. PREFERS-REDUCED-MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .editor-layout,
+  .left-panels,
+  .properties-panel,
+  .sidebar {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   ФИКСАЦИЯ ШАПОК ПАНЕЛЕЙ (ДЕЙСТВУЕТ НА ВСЕХ РАЗРЕШЕНИЯХ)
+   ========================================================================== */
+/* Шапка свойств справа */
+.properties-panel .properties-panel__header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  background: var(--surface) !important;
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.08)) !important;
+}
+
+/* Шапка активного инструмента слева (Элементы / Фото / Текст) */
+.left-panels .left-panel--asset .panel-heading {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  background: var(--surface) !important;
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+  box-shadow: 0 1px 0 var(--line, rgba(255, 255, 255, 0.08)) !important;
+}
+
+/* Убираем верхний отступ у скролл-потока, чтобы не было зазора под ручкой */
+.editor-layout--mobile .left-panels__stream {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.editor-layout--mobile .left-panels .left-panel--asset .panel-heading {
+  top: 0 !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+
+/* Шапка блока слоёв скроллится вместе с контентом и не прилипает к верху */
+.left-panels .left-panel--layers .panel-heading,
+.left-panels .layers-panel__head {
+  position: static !important;
+  top: auto !important;
+  z-index: 1 !important;
+  box-shadow: none !important;
+}
+
+
+/* Заголовок слоёв никогда не прилипает и скроллится в общем потоке */
+.layers-panel__head,
+.left-panel--layers .layers-panel__head,
+.editor-layout--mobile .left-panel--layers .layers-panel__head {
+  position: static !important;
+  top: auto !important;
+  z-index: 1 !important;
+  box-shadow: none !important;
+}

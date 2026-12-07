@@ -1,0 +1,30 @@
+server {
+    listen 80;
+    server_name your-domain.com; # Заменить на свой домен или IP
+
+    root /var/www/portfolio;
+    index index.html;
+
+    # Главная страница портфолио
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # SPA-проект Pulse
+    location /projects/pulse/ {
+        try_files $uri $uri/ /projects/pulse/index.html;
+    }
+
+    # SPA-проект Cards
+    location /projects/cards/ {
+        try_files $uri $uri/ /projects/cards/index.html;
+    }
+
+    # Кэширование статики
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ {
+        expires 30d;
+        add_header Cache-Control "public, no-transform";
+    }
+
+    error_page 404 /index.html;
+}

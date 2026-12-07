@@ -1,0 +1,25 @@
+{
+  "name": "cardcraft",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "konva": "^10.0.12",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-konva": "18.2.14",
+    "use-image": "1.1.1",
+    "vite": "^5.4.21",
+    "zustand": "5.0.3"
+  },
+  "devDependencies": {
+    "sass": "^1.105.0",
+    "sass-embedded": "^1.105.0"
+  }
+}

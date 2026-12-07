@@ -1,0 +1,6 @@
+node_modules/
+_cleanup_quarantine/
+*.tsbuildinfo
+.DS_Store
+*экспорт*.json
+*backup*.json

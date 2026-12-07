@@ -1,0 +1,39 @@
+@use '../../styles/variables' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 8px 10px;
+  background: $sidebar;
+  color: var(--subtle);
+}
+
+.sidebar__items { display: grid; gap: 3px; }
+.sidebar__item { width: 100%; min-height: 53px; display: grid; place-items: center; gap: 3px; padding: 5px 2px; border: 0; border-radius: 9px; color: inherit; background: transparent; transition: $transition; }
+.sidebar__item > span { height: 18px; font-size: 18px; line-height: 18px; font-weight: 500; }
+.sidebar__item small { font-size: 9px; line-height: 1; white-space: nowrap; }
+.sidebar__item:hover { color: white; background: rgba(255, 255, 255, .07); }
+.sidebar__item.is-active { color: white; background: $accent; box-shadow: 0 5px 14px rgba(0, 0, 0, .18); }
+.sidebar__item--layers { border-top: 1px solid rgba(255, 255, 255, .1); border-radius: 0; padding-top: 11px; }
+
+@media (max-width: 1439px) {
+  .sidebar { padding-inline: 5px; }
+  .sidebar__item { min-height: 49px; }
+}
+
+@media (max-width: 1199px) {
+  .sidebar { padding-inline: 4px; }
+  .sidebar__item { min-height: 46px; }
+  .sidebar__item > span { font-size: 17px; }
+}
+
+@media (max-width: 899px) {
+  .sidebar__item { min-height: 44px; min-width: 44px; }
+  .sidebar__item small { font-size: 8px; }
+}
+
+/* Кнопка закрытия сайдбара строго скрыта на десктопе */
+.sidebar__close-mobile {
+  display: none !important;
+}
