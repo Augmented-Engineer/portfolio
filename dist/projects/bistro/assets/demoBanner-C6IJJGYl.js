@@ -121,4 +121,4 @@
       </div>
     </div>
   `,document.body.appendChild(n);let r,i=()=>{r&&=(window.clearTimeout(r),void 0),n.classList.remove(`hidden`,`modal-closing`),n.classList.add(`flex`,`modal-open`)},a=()=>{n.classList.contains(`hidden`)||(n.classList.remove(`modal-open`),n.classList.add(`modal-closing`),r=window.setTimeout(()=>{n.classList.add(`hidden`),n.classList.remove(`flex`,`modal-closing`),r=void 0},180))};document.getElementById(`demo-how-it-works-btn`)?.addEventListener(`click`,i),document.getElementById(`demo-info-modal-close`)?.addEventListener(`click`,a),document.getElementById(`demo-info-modal-ok`)?.addEventListener(`click`,a),n.addEventListener(`click`,e=>{e.target===n&&a()}),document.getElementById(`demo-banner-close`)?.addEventListener(`click`,()=>{t.classList.add(`hidden`),sessionStorage.setItem(A,`1`)})}export{c as a,s as c,t as d,i as f,m as i,l,r as m,k as n,u as o,n as p,O as r,d as s,M as t,a as u};
-//# sourceMappingURL=demoBanner-DwPFNXuB.js.map
+//# sourceMappingURL=demoBanner-C6IJJGYl.js.map

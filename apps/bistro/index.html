@@ -173,8 +173,11 @@
       <!-- Мобильное меню -->
       <div
         id="mobile-menu"
-        class="hidden border-t border-ink/10 bg-surface px-4 py-4 md:hidden"
+        aria-hidden="true"
+        class="grid grid-rows-[0fr] opacity-0 pointer-events-none transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden"
       >
+        <div class="overflow-hidden">
+          <div class="border-t border-ink/10 bg-surface px-4 py-4">
         <nav class="flex flex-col gap-3 text-sm font-medium" aria-label="Мобильная навигация">
           <a href="#about" class="py-1 text-ink/80">О ресторане</a>
           <a href="#promos" class="py-1 text-ink/80">Акции</a>
@@ -192,6 +195,8 @@
             </button>
           </div>
         </nav>
+          </div>
+        </div>
       </div>
     </header>
 

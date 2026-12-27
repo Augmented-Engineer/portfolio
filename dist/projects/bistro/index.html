@@ -44,9 +44,9 @@
     </script>
   
   <style id="preloader-style">#app-preloader{z-index:99999;background:#fbf6ee;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:opacity .35s,visibility .35s;display:flex;position:fixed;inset:0}html.dark #app-preloader{background:#1e1815}#app-preloader.preloader-hide{opacity:0;visibility:hidden;pointer-events:none}.pl-spinner{border:3px solid #6e1f2a2e;border-top-color:#6e1f2a;border-radius:9999px;width:42px;height:42px;animation:.8s linear infinite plSpin}html.dark .pl-spinner{border-color:#c85a2b #f4ece226 #f4ece226}@keyframes plSpin{to{transform:rotate(360deg)}}</style>
-  <script type="module" crossorigin src="./assets/main-CX4yTU1w.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/demoBanner-DwPFNXuB.js">
-  <link rel="stylesheet" crossorigin href="./assets/demoBanner-DI6WP_m8.css">
+  <script type="module" crossorigin src="./assets/main-CqAGfGoG.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/demoBanner-C6IJJGYl.js">
+  <link rel="stylesheet" crossorigin href="./assets/demoBanner-4YnmRDig.css">
   <link rel="stylesheet" crossorigin href="./assets/main-CveviJq_.css">
 </head>
   <body class="bg-cream text-ink antialiased selection:bg-terracotta/20 selection:text-ink">
@@ -141,8 +141,11 @@
       <!-- Мобильное меню -->
       <div
         id="mobile-menu"
-        class="hidden border-t border-ink/10 bg-surface px-4 py-4 md:hidden"
+        aria-hidden="true"
+        class="grid grid-rows-[0fr] opacity-0 pointer-events-none transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden"
       >
+        <div class="overflow-hidden">
+          <div class="border-t border-ink/10 bg-surface px-4 py-4">
         <nav class="flex flex-col gap-3 text-sm font-medium" aria-label="Мобильная навигация">
           <a href="#about" class="py-1 text-ink/80">О ресторане</a>
           <a href="#promos" class="py-1 text-ink/80">Акции</a>
@@ -160,6 +163,8 @@
             </button>
           </div>
         </nav>
+          </div>
+        </div>
       </div>
     </header>
 
