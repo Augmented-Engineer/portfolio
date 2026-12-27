@@ -39,7 +39,14 @@ PROJECTS = [
         "build_cmd": "npm run build",
         "dist_out": APPS_DIR / "roadMap" / "dist",
         "target_subpath": "projects/roadmap"
-    }
+    },
+    {
+        "name": "Demo Bistro (Restaurant Booking)",
+        "dir": APPS_DIR / "bistro",
+        "build_cmd": "VITE_DEMO_MODE=true npm run build",
+        "dist_out": APPS_DIR / "bistro" / "dist",
+        "target_subpath": "projects/bistro"
+    },
 ]
 
 def run_cmd(cmd, cwd):
