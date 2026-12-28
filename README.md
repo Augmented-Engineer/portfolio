@@ -16,7 +16,7 @@
 | **CardCraft** — конструктор карточек | [Открыть](https://augmented-engineer.github.io/portfolio/projects/cards/) | [card-create](https://github.com/Augmented-Engineer/card-create) |
 | **Tasks & Finance Planner** — трекер задач и финансов | [Открыть](https://augmented-engineer.github.io/portfolio/projects/tasks/) | [tasksWeb](https://github.com/Augmented-Engineer/tasksWeb) |
 | **Life Roadmap Planner** — планировщик целей | [Открыть](https://augmented-engineer.github.io/portfolio/projects/roadmap/) | [Life-roadMap](https://github.com/Augmented-Engineer/Life-roadMap) |
-| **ProjectPulse** — дашборд проектов | [Открыть](https://augmented-engineer.github.io/portfolio/projects/pulse/) | *в разработке / локально* |
+| **ProjectPulse** — дашборд проектов | [Открыть](https://augmented-engineer.github.io/portfolio/projects/pulse/index.html) | *отдельный репозиторий в процессе* |
 
 ## Структура репозитория
 
