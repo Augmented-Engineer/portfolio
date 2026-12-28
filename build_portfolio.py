@@ -82,6 +82,10 @@ def main():
             ignored.add("node_modules")
         if ".git" in names:
             ignored.add(".git")
+        if ".idea" in names:
+            ignored.add(".idea")
+        if ".vscode" in names:
+            ignored.add(".vscode")
         return ignored
 
     shutil.copytree(MAIN_SITE_DIR, DIST_DIR, dirs_exist_ok=True, ignore=ignore_patterns)

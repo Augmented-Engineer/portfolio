@@ -281,23 +281,25 @@ export const App: React.FC = () => {
         </div>
 
         {/* Панель фильтров горизонтов и категорий */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8 pb-5 border-b border-neutral-200/60 dark:border-neutral-800/60 overflow-x-auto no-scrollbar">
-          <nav className="flex items-center gap-1 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm border border-neutral-200 dark:border-neutral-800 p-1 rounded-xl text-xs font-mono shadow-sm shrink-0">
-            {HORIZONS.map((h) => (
-              <button
-                key={h.id}
-                onClick={() => roadmap.setSelectedHorizon(h.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
-                  roadmap.selectedHorizon === h.id
-                    ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-medium'
-                    : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300'
-                }`}
-              >
-                <span>{h.label}</span>
-                <span className={`text-[10px] ${roadmap.selectedHorizon === h.id ? 'text-neutral-500' : 'text-neutral-400'}`}>{h.sub}</span>
-              </button>
-            ))}
-          </nav>
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8 pb-5 border-b border-neutral-200/60 dark:border-neutral-800/60">
+          <div className="min-w-0 w-full xl:w-auto overflow-x-auto no-scrollbar overscroll-x-contain">
+            <nav className="flex w-max min-w-full xl:min-w-0 items-center gap-1 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm border border-neutral-200 dark:border-neutral-800 p-1 rounded-xl text-xs font-mono shadow-sm">
+              {HORIZONS.map((h) => (
+                <button
+                  key={h.id}
+                  onClick={() => roadmap.setSelectedHorizon(h.id)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
+                    roadmap.selectedHorizon === h.id
+                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-medium'
+                      : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300'
+                  }`}
+                >
+                  <span>{h.label}</span>
+                  <span className={`text-[10px] ${roadmap.selectedHorizon === h.id ? 'text-neutral-500' : 'text-neutral-400'}`}>{h.sub}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
 
           <CategoryFilterBar
             categories={categories}

@@ -1,6 +1,50 @@
 node_modules/
+/apps/*/dist/
 _cleanup_quarantine/
 *.tsbuildinfo
 .DS_Store
 *экспорт*.json
 *backup*.json
+
+# Локальные настройки, временные файлы и зависимости
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.log
+*.sw?
+*.kate-swp
+__pycache__/
+
+# Случайные пустые файлы в корне
+/node
+/tsc
+/cardcraft@0.1.0
+/project-pulse@0.1.0
+/tasksweb@0.0.0
+
+# Дубли превью, отличающиеся только регистром
+/apps/main-site/img/project-RoadMap.png
+/apps/main-site/img/project-roadMap.png
+/dist/img/project-RoadMap.png
+/dist/img/project-roadMap.png
+
+# IDE
+.idea/
+.vscode/
+
+# Временный мусор и карантин
+_cleanup_quarantine/
+cardcraft@0.1.0
+project-pulse@0.1.0
+tasksweb@0.0.0
+node
+tsc
+
+# Зависимости и логи
+node_modules/
+*.log
+.env
